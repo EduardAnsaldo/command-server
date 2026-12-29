@@ -1,5 +1,12 @@
 # command-server README
 
+> [!NOTE]
+> This is a fork of [command-server](https://github.com/cursorless-dev/command-server)
+> that also works in browser-based VS Code. There, it exchanges requests with
+> Talon through the clipboard, because the extension and Talon run on different
+> machines. Desktop VS Code still uses files. The Talon script and setup steps are in
+> [cursorless-browser-clipboard](https://github.com/EduardAnsaldo/cursorless-browser-clipboard).
+
 Adds support for running arbitrary commands via file-based RPC. Designed for
 use with voice-control systems such as [Talon](https://talonvoice.com/).
 

@@ -1,8 +1,8 @@
 {
   "name": "command-server",
-  "displayName": "Command server",
+  "displayName": "Command server (clipboard fork)",
   "description": "Exposes a file-based RPC API for running VSCode commands",
-  "version": "0.14.1",
+  "version": "99.0.0",
   "publisher": "pokey",
   "license": "MIT",
   "repository": {
@@ -21,7 +21,8 @@
   "main": "./out/extension.js",
   "icon": "images/icon.png",
   "extensionKind": [
-    "ui"
+    "ui",
+    "workspace"
   ],
   "capabilities": {
     "untrustedWorkspaces": {

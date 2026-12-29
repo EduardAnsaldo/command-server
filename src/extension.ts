@@ -1,5 +1,7 @@
+import type { Io } from "talon-rpc";
 import { NodeIo, TalonRpcServer } from "talon-rpc";
 import * as vscode from "vscode";
+import { ClipboardIo } from "./ClipboardIo";
 import { CommandRunner } from "./commandRunner";
 import {
   getCommunicationDirLocationSetting,
@@ -9,17 +11,24 @@ import type { FocusedElementType, ReturnApi } from "./types";
 
 export const RPC_DIR_NAME = "vscode-command-server";
 
+function createIo(): Io {
+  // In a browser, this runs on a server that shares no files with Talon.
+  return vscode.env.uiKind === vscode.UIKind.Web
+    ? new ClipboardIo()
+    : new NodeIo(RPC_DIR_NAME, getCommunicationDirLocationSetting());
+}
+
 export async function activate(
   context: vscode.ExtensionContext,
 ): Promise<ReturnApi> {
   const commandRunner = new CommandRunner();
-  let io = new NodeIo(RPC_DIR_NAME, getCommunicationDirLocationSetting());
+  let io = createIo();
   // oxlint-disable-next-line typescript/unbound-method
   let rpc = new TalonRpcServer(io, commandRunner.runCommand);
   await io.initialize();
 
   onCommunicationDirLocationSettingChange(() => {
-    io = new NodeIo(RPC_DIR_NAME, getCommunicationDirLocationSetting());
+    io = createIo();
     // oxlint-disable-next-line typescript/unbound-method
     rpc = new TalonRpcServer(io, commandRunner.runCommand);
     void io.initialize();
